@@ -13,7 +13,10 @@ name = "brz_ds"
 [dependencies]
 mimalloc = { version = "0.1.34", default-features = false }
 crossbeam-utils = "0.8"
-tokio = { version = "1", features = ["io-util"], optional = true }
+tokio = { version = "1", features = ["sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
 
 [target.'cfg(loom)'.dev-dependencies]
 loom = "0.7"
@@ -21,7 +24,7 @@ loom = "0.7"
 [features]
 default = ["heap-stats"]
 heap-stats = []
-tokio = ["dep:tokio"]
+tokio = ["tokio/io-util"]
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
