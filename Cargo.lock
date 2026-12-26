@@ -22,7 +22,7 @@ dependencies = [
 
 [[package]]
 name = "brz-ds"
-version = "0.0.9"
+version = "0.0.10"
 dependencies = [
  "arc-swap",
  "crossbeam-utils",
