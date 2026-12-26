@@ -4,6 +4,7 @@ Shared low-level data structures used by Breeze components.
 
 The crate intentionally keeps a small surface:
 
+- [`Cache`](docs/local-cache.md) for fixed-TTL reads, shared async loads and background refresh on access;
 - `BrzMalloc` and `heap()` for the existing mimalloc-backed heap accounting;
 - `EphemeralBytesArena` for short-lived encoded request frames;
 - `SmolStr` for strings that stay inline while they fit and spill past that.
